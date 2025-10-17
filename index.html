@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KLH Lost & Found Access</title>
+    <link rel="stylesheet" href="styles.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        /* Specific styling for the central selection page */
+        body { 
+            background-color: #5d00a8; /* KLH Purple Background */
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh; 
+            margin: 0; 
+        }
+        .selection-container {
+            background-color: #fff; 
+            padding: 50px; 
+            border-radius: 12px; 
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3); 
+            width: 80%;
+            max-width: 700px;
+            text-align: center; 
+        }
+        .selection-container h1 {
+            color: #5d00a8;
+            margin-bottom: 30px;
+            font-size: 2.2em;
+            border-bottom: 3px solid #eee;
+            padding-bottom: 15px;
+        }
+        .access-buttons {
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+        }
+        .access-buttons a {
+            text-decoration: none;
+            color: white;
+            padding: 30px 20px;
+            border-radius: 10px;
+            width: 250px;
+            font-size: 1.2em;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .access-buttons a:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        .access-buttons i {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        #student-btn {
+            background-color: #004d99; /* KLH Blue */
+        }
+        #admin-btn {
+            background-color: #5d00a8; /* KLH Purple */
+        }
+    </style>
+</head>
+<body>
+    <div class="login-wrapper">
+
+        <div class="login-container">
+            <h2><i class="fas fa-graduation-cap"></i> Student Access</h2>
+            <p>Login with your **@klh.edu.in** email.</p>
+            <form id="student-login-form">
+                <label for="student-email">Email ID</label>
+                <input type="email" id="student-email" placeholder="student@klh.edu.in" required>
+                <button type="submit"><i class="fas fa-sign-in-alt"></i> Login / Sign Up</button>
+                <p id="error-message"></p>
+            </form>
+        </div>
+
+        <div class="login-container">
+            </div>
+    </div>
+    
+    <script>
+        // UPDATED: JavaScript logic in index.html for the student form
+        document.getElementById('student-login-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const emailInput = document.getElementById('student-email').value.trim();
+            const errorMessage = document.getElementById('error-message');
+            // UPDATED: Regex to check for @klh.edu.in
+            const klhEmailRegex = /^[a-zA-Z0-9._%+-]+@klh\.edu\.in$/;
+
+            if (klhEmailRegex.test(emailInput)) {
+                // MOCKUP SUCCESS: Redirect to the student's main page
+                window.location.href = 'lost.html'; 
+            } else {
+                // UPDATED: Error message text
+                errorMessage.textContent = '⛔ Only emails ending with @klh.edu.in are permitted.';
+            }
+        });
+        // ... admin login script remains the same ...
+    </script>
+</body>
+</html>
